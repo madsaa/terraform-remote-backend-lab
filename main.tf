@@ -1,29 +1,36 @@
 terraform {
-    required_version = ">= 1.6.0"
+  required_version = ">= 1.6.0"
 
-    required_providers {
-        azurerm = {
-            source  = "hashicorp/azurerm"
-            version = "~> 4.0"
-        }
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 4.0"
     }
+  }
 }
 
 provider "azurerm" {
-    fearture {}
+  features {}
 }
 
 locals {
-    region_map = {
-        uksouth     = "uks"
-        ukwest      = "ukw"
-        northeurope = "neu"
-    }
+  region_map = {
+    uksouth     = "uks"
+    ukwest      = "ukw"
+    northeurope = "neu"
+  }
 
-    region_short = local.region_map[var.location]
+  region_short = local.region_map[var.location]
 
-    env    = "lab"
-    prefix = "terraform"
+  env    = "lab"
+  prefix = "terraform"
+}
+
+resource "azurerm_resource_group" "rg" {
+  name     = "rg-${local.prefix}-${local.region_short}-${local.env}-state-01"
+  location = var.location
+
+  tags = var.tags
 }
 
 resource "azurerm_storage_account" "state" {
